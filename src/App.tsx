@@ -29,7 +29,7 @@ const WishlistView = lazy(() => import('./components/wishlist/WishlistView').the
 const BarcodeScannerModal = lazy(() => import('./components/scanner/BarcodeScannerModal').then((module) => ({ default: module.BarcodeScannerModal })));
 const AchadinhosSection = lazy(() => import('./components/achadinhos/AchadinhosSection').then((module) => ({ default: module.AchadinhosSection })));
 const SellerSection = lazy(() => import('./components/sellers/SellerSection').then((module) => ({ default: module.SellerSection })));
-const SalesChatbot = lazy(() => import('./components/chat/SalesChatbot').then((module) => ({ default: module.SalesChatbot })));
+const PrometheusChat = lazy(() => import('./components/chat/PrometheusChatPreview'));
 const HeroBanner = lazy(() => import('./components/home/HeroBanner').then((module) => ({ default: module.HeroBanner })));
 const FeaturedCategories = lazy(() => import('./components/home/FeaturedCategories').then((module) => ({ default: module.FeaturedCategories })));
 const FlashDealsWidget = lazy(() => import('./components/home/FlashDealsWidget').then((module) => ({ default: module.FlashDealsWidget })));
@@ -980,17 +980,15 @@ export default function App() {
         }}
       />
 
-      {/* Floating Sales Chatbot "Pop" */}
-      <LazyBoundary><SalesChatbot
-        products={products}
-        user={user}
-        onSelectProduct={setSelectedProduct}
-        onOpenAuth={() => setIsAuthOpen(true)}
-        onOpenSellerSection={() => {
-          setActiveTab('vendedores');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      /></LazyBoundary>
+      {/* Floating PROMETHEUS */}
+      <LazyBoundary>
+        <PrometheusChat
+          products={products}
+          user={user}
+          onSelectProduct={setSelectedProduct}
+          mockMode={false}
+        />
+      </LazyBoundary>
 
       {/* Product Detail Modal */}
       {selectedProduct?.catalogSource === 'api' && (
