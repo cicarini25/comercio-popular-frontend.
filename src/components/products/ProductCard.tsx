@@ -363,12 +363,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Pricing & CTA */}
         <div className="mt-3 pt-3 border-t border-neutral-100">
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-extrabold text-neutral-900 font-display">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="cp-price text-neutral-900">
               {formatCurrency(product.price)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="text-xs text-neutral-400 line-through">
+              <span className="cp-price-original text-neutral-500 line-through">
                 {formatCurrency(product.originalPrice)}
               </span>
             )}
