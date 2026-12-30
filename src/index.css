@@ -2,8 +2,10 @@
 @source "../**/*.{html,js,jsx,ts,tsx}";
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
 
   --color-teal-950: #042119;
   --color-teal-900: #083c2e;
@@ -41,6 +43,7 @@
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: #F3F7F5;
@@ -97,4 +100,22 @@
 .cp-site-header nav button { min-height: 44px; }
 @media (max-width: 480px) {
   .cp-auth-dialog { border-radius: 20px; }
+}
+
+/* Uma família para títulos e texto, com altura livre para leitura completa. */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+  display: block;
+  -webkit-line-clamp: unset;
 }
