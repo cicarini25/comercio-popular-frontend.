@@ -801,7 +801,7 @@ export default function App() {
 
             {/* General Products Catalog Grid */}
             <section className="py-8 max-w-7xl mx-auto px-4 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 pb-3">
+              <div className="flex min-w-0 flex-col gap-4 border-b border-neutral-200 pb-4">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 font-display">
                     Catálogo Completo • {selectedCategory}
@@ -817,7 +817,7 @@ export default function App() {
                 </div>
 
                 {/* Category Pills Slider */}
-                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1">
+                <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto scrollbar-none py-1">
                   {categoryOptions.map((cat) => (
                     <button
                       key={cat}
