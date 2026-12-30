@@ -176,7 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Main Bar */}
-      <div className="border-b border-neutral-100 bg-white px-4 py-3 shadow-sm sm:py-4">
+      <div className="cp-header-main relative z-[60] border-b border-neutral-100 bg-white px-4 py-3 shadow-sm sm:py-4">
         <div className="mx-auto max-w-7xl">
         <div className="flex min-w-0 items-center justify-between gap-2 pr-1 sm:pr-2 lg:gap-3 2xl:gap-4 2xl:pr-4">
           {/* Logo */}
@@ -361,9 +361,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* User Account Button */}
             {user ? (
-              <div className="relative">
+              <div className="static sm:relative">
                 <button
                   id="btn-user-profile-menu"
+                  type="button"
+                  aria-expanded={userMenuOpen}
+                  aria-controls="user-account-menu"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-2 rounded-xl border border-neutral-200 hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
@@ -381,7 +384,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-3xl shadow-2xl border border-neutral-200 py-3 z-50 text-sm space-y-2">
+                  <div id="user-account-menu" role="region" aria-label="Conta do usuário" className="absolute inset-x-4 top-full z-50 mt-2 max-h-[calc(100dvh-14rem)] overflow-y-auto overscroll-contain rounded-3xl border border-neutral-200 bg-white py-3 text-sm shadow-2xl space-y-2 sm:inset-x-auto sm:right-0 sm:w-80 sm:max-h-[calc(100dvh-8rem)]">
                     <div className="px-4 pb-2 border-b border-neutral-100">
                       <div className="flex items-center justify-between">
                         <div>
@@ -871,7 +874,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Secondary Navigation Ribbon */}
-      <nav className="relative z-50 border-b border-neutral-200 bg-neutral-50 px-4 overflow-visible">
+      <nav className="cp-header-navigation relative z-40 border-b border-neutral-200 bg-neutral-50 px-4 overflow-visible">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-1 sm:gap-2 py-1.5 text-xs sm:text-sm whitespace-nowrap font-semibold text-neutral-700">
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <MegaMenu
