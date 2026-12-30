@@ -124,25 +124,28 @@ export const FacePresenceCheck: React.FC<FacePresenceCheckProps> = ({ context })
 
   return (
     <>
-      <section className="rounded-3xl border border-teal-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="face-presence-title">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
-              <ShieldCheck size={22} />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-teal-700">{isSellerRegistration ? 'Cadastro do vendedor' : 'Login do usuário'}</p>
-              <h3 id="face-presence-title" className="mt-1 text-lg font-extrabold text-neutral-900">Face Scan de presença</h3>
-              <p className="mt-1 max-w-2xl text-xs leading-5 text-neutral-600">{isSellerRegistration ? 'Confirme sua presença antes de enviar o cadastro da loja.' : 'Confirme sua presença durante o acesso à sua conta.'} Não pedimos documentos e não enviamos nem armazenamos fotos ou vídeos.</p>
-            </div>
+      <section className="face-presence-card rounded-2xl border border-teal-200 bg-teal-50/40 p-4 sm:p-5" aria-labelledby="face-presence-title" aria-describedby="face-presence-description">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-800" aria-hidden="true">
+            <ShieldCheck size={21} />
           </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold tracking-wide text-teal-800">{isSellerRegistration ? 'Cadastro do vendedor' : 'Acesso à sua conta'}</p>
+            <h3 id="face-presence-title" className="mt-1 text-lg font-semibold leading-snug text-neutral-900">Verificação de presença</h3>
+          </div>
+        </div>
+        <p id="face-presence-description" className="mt-3 text-sm leading-relaxed text-neutral-700">
+          {isSellerRegistration ? 'Use a câmera para confirmar sua presença antes de enviar o cadastro da loja.' : 'Use a câmera para confirmar sua presença durante o acesso à sua conta.'}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">Não pedimos documentos. Fotos e vídeos não são enviados nem armazenados.</p>
+        <div className="mt-4">
           {status === 'verified' ? (
-            <div className="inline-flex items-center gap-2 rounded-xl bg-teal-50 px-4 py-2.5 text-xs font-bold text-teal-800">
-              <CheckCircle2 size={17} /> Presença confirmada nesta sessão
+            <div role="status" className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-100/60 p-3 text-sm font-semibold text-teal-900">
+              <CheckCircle2 size={19} className="shrink-0" /> Presença confirmada nesta sessão
             </div>
           ) : (
-            <button type="button" onClick={() => { setStatus('idle'); setScanOpen(true); }} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-teal-800">
-              <Camera size={17} /> Verificar presença
+            <button type="button" onClick={() => { setStatus('idle'); setScanOpen(true); }} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+              <Camera size={19} aria-hidden="true" /> Iniciar Face Scan
             </button>
           )}
         </div>
@@ -150,11 +153,11 @@ export const FacePresenceCheck: React.FC<FacePresenceCheckProps> = ({ context })
 
       {scanOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-neutral-950/70 p-4" role="dialog" aria-modal="true" aria-labelledby="face-scan-dialog-title">
-          <section className="w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
+          <section className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-white shadow-2xl">
             <header className="flex items-start justify-between gap-4 bg-teal-950 px-5 py-4 text-white">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-teal-300">Processamento local</p>
-                <h2 id="face-scan-dialog-title" className="mt-1 text-lg font-extrabold">Face Scan de presença</h2>
+                <h2 id="face-scan-dialog-title" className="mt-1 text-lg font-semibold">Face Scan de presença</h2>
               </div>
               <button type="button" onClick={closeScan} aria-label="Fechar Face Scan" className="rounded-full p-2 text-teal-100 hover:bg-white/10"><X size={19} /></button>
             </header>
@@ -165,14 +168,14 @@ export const FacePresenceCheck: React.FC<FacePresenceCheckProps> = ({ context })
                 {status === 'verified' && <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-teal-950/85 text-center text-white"><CheckCircle2 size={42} className="text-teal-300" /><strong>Presença confirmada</strong></div>}
                 {status === 'error' && <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-neutral-950/85 px-6 text-center text-white"><AlertTriangle size={34} className="text-amber-300" /><strong>Câmera indisponível</strong></div>}
               </div>
-              <div className="flex items-start gap-3 rounded-2xl bg-neutral-50 p-3 text-xs leading-5 text-neutral-600">
+              <div className="flex items-start gap-3 rounded-2xl bg-neutral-50 p-3 text-sm leading-6 text-neutral-700">
                 {status === 'starting' ? <LoaderCircle size={17} className="mt-0.5 shrink-0 animate-spin text-teal-700" /> : status === 'error' ? <AlertTriangle size={17} className="mt-0.5 shrink-0 text-amber-600" /> : <ShieldCheck size={17} className="mt-0.5 shrink-0 text-teal-700" />}
                 <p>{message}{status === 'scanning' && faceCount > 0 ? ` Rosto detectado (${faceCount}).` : ''}</p>
               </div>
               <p className="text-[11px] leading-5 text-neutral-500">A verificação confirma apenas presença diante da câmera. Ela não confirma nome, CPF, identidade civil ou titularidade de conta.</p>
               <div className="flex justify-end gap-2">
-                {status === 'error' && <button type="button" onClick={() => { setScanOpen(false); window.setTimeout(() => setScanOpen(true), 0); }} className="rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800">Tentar novamente</button>}
-                <button type="button" onClick={closeScan} className="rounded-xl border border-neutral-200 px-4 py-2.5 text-xs font-bold text-neutral-700 hover:bg-neutral-50">Fechar</button>
+                {status === 'error' && <button type="button" onClick={() => { setScanOpen(false); window.setTimeout(() => setScanOpen(true), 0); }} className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800">Tentar novamente</button>}
+                <button type="button" onClick={closeScan} className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">Fechar</button>
               </div>
             </div>
           </section>
