@@ -26,7 +26,7 @@ export function CatalogProductDetail({ product, onClose, onAffiliateClick }: { p
         <p className="text-sm text-neutral-500">{platformName} · {product.category}</p>
         <h2 className="text-xl font-bold">{product.title}</h2>
         {product.originalPrice && <p className="line-through text-neutral-500">{formatCurrency(product.originalPrice)}</p>}
-        <p className="text-3xl font-bold text-teal-800">{formatCurrency(product.price)}</p>
+        <p className="cp-price cp-price--detail text-teal-800">{formatCurrency(product.price)}</p>
         <p className="text-sm text-neutral-600">Preço informado no catálogo. Confirme preço final, disponibilidade, variações, frete e cupons na {platformName}.</p>
         {product.stockUnits === 0 ? <p>Oferta indisponível.</p> : <button type="button" onClick={() => onAffiliateClick(product)}
           className="flex w-full items-center justify-center gap-2 bg-coral-600 text-white font-bold p-3 rounded-xl">Comprar na {platformName} <ExternalLink size={18} /></button>}
