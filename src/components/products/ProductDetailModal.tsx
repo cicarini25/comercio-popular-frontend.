@@ -454,12 +454,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="mt-4 p-4 rounded-2xl bg-neutral-50/80 border border-neutral-200/80">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-3xl font-extrabold text-neutral-900 font-display">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-2">
+                      <span className="cp-price cp-price--detail text-neutral-900">
                         {formatCurrency(product.price)}
                       </span>
                       {product.originalPrice && (
-                        <span className="text-sm text-neutral-400 line-through">
+                        <span className="cp-price-original text-neutral-500 line-through">
                           {formatCurrency(product.originalPrice)}
                         </span>
                       )}
