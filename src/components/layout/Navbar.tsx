@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white shadow-sm">
+    <header className="cp-site-header sticky top-0 z-50 border-b border-neutral-200 bg-white shadow-sm">
       {/* Brand announcement strip using the logo palette */}
       <div className="bg-[#0F6E56] text-white text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -281,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     if (input) input.blur();
                   }}
                   aria-label="Pesquisar produtos"
-                  className="shrink-0 rounded-lg bg-teal-800 px-3 py-2 mr-1 text-sm font-black text-white transition-colors hover:bg-teal-950 flex items-center justify-center cursor-pointer"
+                  className="shrink-0 rounded-lg bg-teal-800 px-3 py-2 mr-1 text-sm font-semibold text-white transition-colors hover:bg-teal-950 flex items-center justify-center cursor-pointer"
                 >
                   <Search size={16} />
                 </button>
@@ -887,7 +887,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('home')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                 activeTab === 'home'
-                  ? 'bg-teal-700 text-white font-black shadow-sm border border-teal-700'
+                  ? 'bg-teal-700 text-white font-semibold shadow-sm border border-teal-700'
                   : 'text-neutral-700 hover:text-teal-800 hover:bg-neutral-100'
               }`}
             >
@@ -899,7 +899,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('achadinhos')}
               className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'achadinhos'
-                  ? 'bg-teal-800 text-white font-black shadow-sm'
+                  ? 'bg-teal-800 text-white font-semibold shadow-sm'
                   : 'text-neutral-700 hover:bg-neutral-100 hover:text-teal-800'
               }`}
             >
@@ -915,7 +915,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('vendedores')}
               className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'vendedores'
-                  ? 'bg-teal-800 text-white font-black shadow-sm'
+                  ? 'bg-teal-800 text-white font-semibold shadow-sm'
                   : 'text-neutral-700 hover:text-teal-800 hover:bg-neutral-100'
               }`}
             >
@@ -928,7 +928,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('favoritos')}
               className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'favoritos'
-                  ? 'bg-teal-800 text-white font-black shadow-sm'
+                  ? 'bg-teal-800 text-white font-semibold shadow-sm'
                   : 'text-neutral-700 hover:bg-neutral-100 hover:text-teal-800'
               }`}
             >
