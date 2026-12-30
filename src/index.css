@@ -35,9 +35,14 @@
     overflow-x: hidden;
     max-width: 100vw;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background-color: #F3F7F5;
     color: #1a202c;
   }
@@ -83,4 +88,13 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Legibilidade da autenticação e dos controles de navegação. */
+.cp-auth-dialog { line-height: 1.5; }
+.cp-auth-dialog h2, .face-presence-card h3 { font-family: var(--font-sans); letter-spacing: -0.02em; }
+.cp-auth-dialog input { min-height: 48px; }
+.cp-site-header nav button { min-height: 44px; }
+@media (max-width: 480px) {
+  .cp-auth-dialog { border-radius: 20px; }
 }
