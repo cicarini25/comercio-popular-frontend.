@@ -80,9 +80,9 @@ export const FlashDealsWidget: React.FC<FlashDealsWidgetProps> = ({ products, on
                   <h3 className="mt-3 whitespace-normal break-words text-base font-semibold leading-relaxed text-neutral-900">{product.title}</h3>
                 </button>
                 <div className="mt-auto pt-3">
-                  <div className="flex items-end gap-2">
-                    <strong className="text-lg font-semibold text-teal-900">{formatCurrency(product.price)}</strong>
-                    {product.originalPrice && <del className="text-[11px] text-neutral-400">{formatCurrency(product.originalPrice)}</del>}
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <strong className="cp-price text-teal-900">{formatCurrency(product.price)}</strong>
+                    {product.originalPrice && <del className="cp-price-original text-neutral-500">{formatCurrency(product.originalPrice)}</del>}
                   </div>
                   <p className="mt-1 text-[10px] font-semibold text-neutral-500">{isAffiliate ? 'Oferta afiliada • confira a condição na loja' : 'Compra interna • vendedor parceiro'}</p>
                   <button

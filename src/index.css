@@ -2,8 +2,10 @@
 @source "../**/*.{html,js,jsx,ts,tsx}";
 
 @theme {
-  --font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-light: 400;
+  --font-weight-medium: 600;
   --font-weight-extrabold: 700;
   --font-weight-black: 700;
 
@@ -42,13 +44,24 @@
 
   body {
     font-family: var(--font-sans);
-    line-height: 1.6;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: #F3F7F5;
     color: #1a202c;
   }
+
+  /* Defaults remain overridable by component size utilities. */
+  h1 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); }
+  h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); }
+  h3 { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); }
+  h4, h5, h6 { font-size: 1rem; }
+  strong, b { font-weight: 700; }
+  button, input, select, textarea { font-family: inherit; }
 
   button, a, input, select, textarea {
     -webkit-tap-highlight-color: transparent;
@@ -106,7 +119,7 @@
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-sans);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.015em;
   min-width: 0;
   max-width: 100%;
@@ -118,4 +131,24 @@
   text-overflow: clip;
   display: block;
   -webkit-line-clamp: unset;
+}
+
+/* Preços principais: hierarquia consistente e valores completos em telas estreitas. */
+.cp-price {
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.cp-price--detail { font-size: clamp(2rem, 1.5rem + 1.5vw, 2.5rem); }
+.cp-price-original {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-variant-numeric: lining-nums tabular-nums;
 }
