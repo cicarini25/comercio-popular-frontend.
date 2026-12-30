@@ -79,13 +79,13 @@ export const AchadinhosSection: React.FC<AchadinhosSectionProps> = ({
           {/* Subtle decorative glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-coral-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="relative z-10 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 bg-coral-700/80 text-coral-100 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                <Flame size={14} className="text-coral-300" />
+              <div className="inline-flex max-w-full items-start gap-2 bg-coral-700/80 text-coral-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                <Flame size={14} className="mt-0.5 shrink-0 text-coral-300" />
                 <span>Achadinhos do Dia • Curadoria de Redes Sociais</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight font-display">
                 Achadinhos em destaque
               </h2>
               <p className="text-sm text-coral-200 mt-1 max-w-xl">

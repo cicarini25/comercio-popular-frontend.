@@ -273,7 +273,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Content Body */}
-      <div className="p-4 flex-1 flex flex-col justify-between">
+      <div className="min-w-0 p-4 flex-1 flex flex-col justify-between">
         <div>
           {/* Category & Rating */}
           <div className="flex items-center justify-between text-xs text-neutral-500 mb-1.5 gap-2">
@@ -293,7 +293,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           {/* Title */}
-          <h3 className="font-semibold text-neutral-900 text-sm line-clamp-2 leading-snug group-hover:text-teal-800 transition-colors">
+          <h3 className="font-semibold text-neutral-900 text-base whitespace-normal break-words leading-relaxed group-hover:text-teal-800 transition-colors">
             {product.title}
           </h3>
 
